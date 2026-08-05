@@ -592,7 +592,7 @@
         </div>
     </div>
 
-    <!-- Firebase SDK Scripts -->
+    <!-- Firebase SDK Scripts (مزودة بسحابة st-towny الخاصة بك) -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
         import { 
@@ -607,13 +607,13 @@
         } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
         const firebaseConfig = {
-            apiKey: "AIzaSyBcZKds4Lq0XD6-AWQx6mduzb50SC90aNU",
-            authDomain: "mr-family.firebaseapp.com",
-            projectId: "mr-family",
-            storageBucket: "mr-family.firebasestorage.app",
-            messagingSenderId: "144287871399",
-            appId: "1:144287871399:web:9fef726d43c630df2e8682",
-            measurementId: "G-YXG8SCM3Q4"
+            apiKey: "AIzaSyDG0Vkan8qxHQ5rS4b7xLGhLYekoou0liI",
+            authDomain: "st-towny.firebaseapp.com",
+            projectId: "st-towny",
+            storageBucket: "st-towny.firebasestorage.app",
+            messagingSenderId: "533103420956",
+            appId: "1:533103420956:web:8807848c39415babf121d9",
+            measurementId: "G-LE1VW43WKG"
         };
 
         const app = initializeApp(firebaseConfig);
@@ -956,13 +956,13 @@
             }
 
             let role = 'User';
-            let loginStatus = 'pending'; // تبدأ الحسابات الجديدة قيد المراجعة افتراضياً عند الإنشاء
+            let loginStatus = 'pending'; 
             const currentEffectiveCode = (await getEffectiveHourlyCode()).toUpperCase();
 
             if (inputCode !== '') {
                 if (inputCode === currentEffectiveCode || inputCode === 'ADMIN123' || inputCode === 'OWNER123' || inputCode === 'ADMIN') {
                     role = 'Admin';
-                    loginStatus = 'accepted'; // لو كتب كود إدارة صحيح يعتبر مقبول مباشرة
+                    loginStatus = 'accepted'; 
                 }
             }
 
@@ -1009,7 +1009,6 @@
                 return;
             }
 
-            // التحقق من حالة الحساب عند تسجيل الدخول كما طلبت تماماً
             if(user.loginStatus === 'pending') {
                 alert('⏳ حسابك قيد المراجعة من قبل الإدارة.');
                 return;
@@ -1020,7 +1019,6 @@
                 return;
             }
 
-            // إذا كان مقبولاً من قبل (loginStatus === 'accepted') يخشى فوراً وبدون أي عوائق
             currentUser = user;
             localStorage.setItem('st_current_user', JSON.stringify(currentUser));
             closeModal('login-modal');
