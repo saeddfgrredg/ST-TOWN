@@ -1,0 +1,1230 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STRANGER TOWN | CFW</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-color: #0b0c10;
+            --primary-red: #ff1e27;
+            --secondary-red: #990000;
+            --glass-bg: rgba(18, 18, 22, 0.85);
+            --glass-border: rgba(255, 30, 39, 0.25);
+            --text-color: #ffffff;
+            --text-sub: #a0a0a0;
+            --status-pending: #ffc107;
+            --status-accepted: #28a745;
+            --status-rejected: #dc3545;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Tajawal', sans-serif; }
+
+        html, body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            min-height: 100vh;
+            width: 100%;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(255, 30, 39, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(153, 0, 0, 0.15) 0%, transparent 40%),
+                linear-gradient(135deg, #0b0c10 0%, #121216 100%);
+            background-attachment: fixed;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(45deg, transparent 48%, rgba(255, 30, 39, 0.03) 50%, transparent 52%);
+            background-size: 40px 40px;
+            animation: bgMove 15s linear infinite;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        @keyframes bgMove {
+            0% { background-position: 0 0; }
+            100% { background-position: 40px 40px; }
+        }
+
+        header {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 1rem 3%; background: var(--glass-bg); backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--glass-border); position: sticky; top: 0; z-index: 100;
+            width: 100%;
+        }
+        .logo-container { display: flex; align-items: center; gap: 12px; cursor: pointer; }
+        .logo-container img { width: 45px; height: 45px; object-fit: contain; }
+        .brand-title { font-size: 1.2rem; font-weight: 900; }
+        .brand-title span { color: var(--primary-red); }
+
+        .auth-buttons { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+
+        .btn { padding: 9px 20px; border-radius: 8px; font-weight: 700; cursor: pointer; transition: 0.3s ease; border: none; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; font-size: 0.95rem; }
+        .btn-primary { background: linear-gradient(135deg, var(--primary-red), var(--secondary-red)); color: white; box-shadow: 0 4px 15px rgba(255, 30, 39, 0.3); }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(255, 30, 39, 0.5); }
+        .btn-outline { background: transparent; border: 1px solid var(--primary-red); color: white; }
+        .btn-outline:hover { background: rgba(255, 30, 39, 0.15); }
+        .btn-danger { background: #dc3545; color: white; font-weight: bold; }
+        .btn-danger:hover { background: #b02a37; }
+        .btn-sm { padding: 6px 12px; font-size: 0.85rem; }
+        .btn-discord { background: #5865F2; color: white; }
+        .btn-discord:hover { background: #4752C4; }
+        .btn-warning { background: #ffc107; color: #000; font-weight: bold; }
+        .btn-warning:hover { background: #e0a800; }
+        .btn-info { background: #17a2b8; color: white; }
+        .btn-info:hover { background: #117a8b; }
+        .btn-success { background: #28a745; color: white; }
+        .btn-success:hover { background: #218838; }
+
+        .container { max-width: 1100px; margin: 30px auto; padding: 0 15px; width: 100%; }
+        .page-section { display: none; }
+        .page-section.active { display: block; animation: fadeIn 0.4s ease-in-out; }
+
+        .glass-card { background: var(--glass-bg); backdrop-filter: blur(10px); border: 1px solid var(--glass-border); border-radius: 16px; padding: 25px; margin-bottom: 25px; width: 100%; }
+
+        .analytics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        .analytics-card {
+            background: rgba(0, 0, 0, 0.45);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            padding: 18px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            transition: 0.3s;
+        }
+        .analytics-card:hover {
+            border-color: var(--primary-red);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(255, 30, 39, 0.15);
+        }
+        .analytics-card i {
+            font-size: 2rem;
+            color: var(--primary-red);
+            margin-bottom: 10px;
+        }
+        .analytics-card h4 {
+            font-size: 0.85rem;
+            color: var(--text-sub);
+            margin-bottom: 5px;
+        }
+        .analytics-card span {
+            font-size: 1.4rem;
+            font-weight: 900;
+            color: #fff;
+        }
+
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+        th, td { padding: 12px; text-align: right; border-bottom: 1px solid rgba(255,255,255,0.08); vertical-align: middle; }
+        th { color: var(--primary-red); font-size: 0.95rem; }
+
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); backdrop-filter: blur(8px); z-index: 1000; justify-content: center; align-items: center; padding: 15px; }
+        .modal-content { background: var(--glass-bg); border: 1px solid var(--glass-border); padding: 25px; border-radius: 16px; width: 100%; max-width: 650px; position: relative; max-height: 90vh; overflow-y: auto; }
+        .close-btn { position: absolute; top: 15px; left: 15px; font-size: 1.2rem; cursor: pointer; color: var(--text-sub); }
+        
+        .form-group { margin-bottom: 15px; position: relative; }
+        .form-group label { display: block; margin-bottom: 6px; font-size: 0.9rem; color: var(--text-sub); }
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%; padding: 12px; border-radius: 8px; border: 1px solid var(--glass-border);
+            background: rgba(0, 0, 0, 0.6); color: white; outline: none; transition: 0.3s;
+        }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            border-color: var(--primary-red); box-shadow: 0 0 8px rgba(255, 30, 39, 0.3);
+        }
+
+        .password-wrapper { position: relative; }
+        .password-toggle-btn {
+            position: absolute; left: 12px; top: 50%; transform: translateY(-50%);
+            background: none; border: none; color: var(--text-sub); cursor: pointer; font-size: 1rem;
+        }
+        .password-toggle-btn:hover { color: var(--primary-red); }
+
+        .profile-avatar-preview {
+            width: 100px; height: 100px; border-radius: 50%; object-fit: cover;
+            border: 2px solid var(--primary-red); margin-bottom: 12px; background: #000;
+        }
+
+        .applications-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+        .app-card {
+            background: rgba(0,0,0,0.4);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            transition: 0.3s;
+        }
+        .app-card:hover { border-color: var(--primary-red); transform: translateY(-3px); }
+
+        .admin-code-box {
+            background: linear-gradient(135deg, rgba(255, 30, 39, 0.2), rgba(153, 0, 0, 0.4));
+            border: 2px dashed var(--primary-red); border-radius: 12px; padding: 20px; margin-bottom: 25px; text-align: center;
+        }
+
+        .directions-box {
+            background: rgba(0,0,0,0.3); border: 1px solid var(--glass-border); border-radius: 10px; padding: 12px; margin-top: 10px;
+        }
+        .directions-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 8px; }
+        .direction-upload-item { font-size: 0.82rem; color: var(--text-sub); }
+        .direction-upload-item input { margin-top: 4px; padding: 5px; font-size: 0.75rem; }
+
+        .admin-images-container { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 10px; }
+        .admin-img-box { background: rgba(0,0,0,0.5); border: 1px solid var(--glass-border); border-radius: 8px; padding: 6px; text-align: center; }
+        .admin-img-box img { width: 100%; height: 90px; object-fit: cover; border-radius: 6px; cursor: pointer; transition: 0.3s; border: 1px solid var(--primary-red); }
+        .admin-img-box img:hover { transform: scale(1.05); }
+        .admin-img-box span { font-size: 0.75rem; color: var(--text-sub); margin-top: 4px; display: block; }
+
+        .yellow-note { color: #ffc107; font-size: 0.85rem; margin-top: 6px; display: block; font-weight: bold; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-container" onclick="navigateHome()">
+            <img src="1.png" alt="Logo" onerror="this.src='https://via.placeholder.com/45/ff1e27/ffffff?text=ST'">
+            <div class="brand-title">STRANGER <span>TOWN</span></div>
+        </div>
+        <div class="auth-buttons" id="auth-buttons-container">
+            <a href="https://discord.gg/DRmGYT5FG" target="_blank" class="btn btn-discord"><i class="fa-brands fa-discord"></i> ديسكورد الإدارة</a>
+            <button class="btn btn-outline" onclick="openModal('login-modal')">تسجيل الدخول</button>
+            <button class="btn btn-primary" onclick="openModal('register-modal')">إنشاء حساب جديد</button>
+        </div>
+    </header>
+
+    <div class="container">
+
+        <!-- الصفحة الرئيسية -->
+        <section id="page-home" class="page-section active">
+            <div style="text-align: center; padding: 40px 0;">
+                <img src="1.png" style="width: 150px; margin-bottom: 20px; filter: drop-shadow(0 0 20px rgba(255,30,39,0.5));" onerror="this.src='https://via.placeholder.com/150/ff1e27/ffffff?text=ST'">
+                <h1 style="font-size: 2.5rem; font-weight: 900; margin-bottom: 15px;">أهلاً بك في <span style="color:var(--primary-red)">STRANGER TOWN</span></h1>
+                <p style="color:var(--text-sub); max-width: 600px; margin: 0 auto 30px; line-height: 1.6;">سيرفر حياة واقعية متكامل (عصابات، شركات، أوبر، وظائف مدنية، وغيرها).</p>
+
+                <div style="display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
+                    <a href="https://discord.gg/DRmGYT5FG" target="_blank" class="btn btn-discord" style="padding: 12px 28px;"><i class="fa-brands fa-discord"></i> ديسكورد الإدارة</a>
+                    <button onclick="openModal('register-modal')" class="btn btn-primary" style="padding: 12px 28px;"><i class="fa-solid fa-user-plus"></i> إنشاء حساب جديد</button>
+                    <button onclick="openModal('login-modal')" class="btn btn-outline" style="padding: 12px 28px;"><i class="fa-solid fa-right-to-bracket"></i> تسجيل الدخول</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- لوحة الملف الشخصي -->
+        <section id="page-profile" class="page-section">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 10px;">
+                <h2 style="color: var(--primary-red);"><i class="fa-solid fa-user-gear"></i> حسابي الشخصي وتحليل الصفحة</h2>
+                <div style="display: flex; gap: 10px;" id="admin-top-nav-btn"></div>
+            </div>
+
+            <!-- المربع الشامل في الأعلى -->
+            <div class="glass-card" style="display: flex; flex-direction: column; align-items: center; text-align: center;">
+                <img id="profile-display-avatar" src="1.png" class="profile-avatar-preview" onerror="this.src='https://via.placeholder.com/100/ff1e27/ffffff?text=Avatar'">
+                
+                <!-- زر تعديل البروفايل والصورة تحت الصورة مباشرة -->
+                <button onclick="openModal('edit-profile-modal')" class="btn btn-outline btn-sm" style="margin-bottom: 12px;"><i class="fa-solid fa-pen-to-square"></i> تعديل البروفايل والصورة</button>
+
+                <h2 id="profile-display-discord" style="margin-bottom: 5px;">يوزر الديسكورد</h2>
+                <p id="profile-display-email" style="color: var(--text-sub); margin-bottom: 20px;">الإيميل: غير مسجل</p>
+                
+                <!-- أزرار التقديمات والقوانين -->
+                <div style="display: flex; gap: 12px; flex-wrap: wrap; justify-content: center;">
+                    <button onclick="openModal('applications-list-modal')" class="btn btn-primary"><i class="fa-solid fa-file-lines"></i> التقديمات</button>
+                    <button onclick="openModal('rules-modal')" class="btn btn-info"><i class="fa-solid fa-book"></i> قوانين الرول بلاي</button>
+                </div>
+            </div>
+
+            <!-- إحصائيات الصفحة تحت المربع -->
+            <div class="analytics-grid">
+                <div class="analytics-card">
+                    <i class="fa-solid fa-users"></i>
+                    <h4>إجمالي أعضاء السيرفر</h4>
+                    <span id="stat-total-users">0</span>
+                </div>
+                <div class="analytics-card">
+                    <i class="fa-solid fa-user-shield"></i>
+                    <h4>عدد الأدمنية في السيرفر</h4>
+                    <span id="stat-total-admins">0</span>
+                </div>
+                <div class="analytics-card">
+                    <i class="fa-solid fa-file-circle-check"></i>
+                    <h4>حالة تقديمك الحالي</h4>
+                    <span id="stat-user-app" style="font-size: 1.1rem; color: #ffc107;">لم يقدم المستخدم بعد</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- لوحة الإدارة المركزية -->
+        <section id="page-admin" class="page-section">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 10px;">
+                <h2 style="color: var(--primary-red);"><i class="fa-solid fa-user-shield"></i> لوحة التحكم والإدارة المركزية</h2>
+                <div style="display: flex; gap: 10px;">
+                    <button onclick="showPage('profile')" class="btn btn-outline"><i class="fa-solid fa-user"></i> العودة لحسابي</button>
+                    <a href="https://discord.gg/DRmGYT5FG" target="_blank" class="btn btn-discord"><i class="fa-brands fa-discord"></i> ديسكورد الإدارة</a>
+                    <button onclick="confirmLogout()" class="btn btn-danger"><i class="fa-solid fa-power-off"></i> تسجيل الخروج</button>
+                </div>
+            </div>
+
+            <div class="admin-code-box">
+                <h3 style="color: white; margin-bottom: 5px;"><i class="fa-solid fa-key" style="color: var(--primary-red);"></i> كود الإدارة المرتبط بالساعة الحالي:</h3>
+                <h1 id="current-hourly-code-display" style="color: var(--primary-red); font-size: 2.2rem; letter-spacing: 2px; margin: 10px 0;">VIP7</h1>
+                
+                <div style="display: flex; gap: 10px; max-width: 450px; margin: 15px auto 0 auto;">
+                    <input type="text" id="custom-admin-code-input" placeholder="تعديل كود هذه الساعة يدوياً..." style="background: rgba(0,0,0,0.5); border: 1px solid var(--glass-border); padding: 10px; border-radius: 8px; color: white; width: 100%;">
+                    <button onclick="saveCustomHourlyCode()" class="btn btn-primary btn-sm"><i class="fa-solid fa-floppy-disk"></i> حفظ الكود</button>
+                </div>
+                <span class="yellow-note">الكود يتجدد تلقائياً حسب الساعة، وتستطيع تغييره يدوياً في هذه الساعة وسيستمر حتى تبدأ الساعة التالية!</span>
+            </div>
+
+            <div class="glass-card">
+                <h3><i class="fa-solid fa-users-gear" style="color:var(--primary-red)"></i> إدارة المستخدمين</h3>
+                <div style="overflow-x: auto;">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>المستخدم ويوزر الديسكورد</th>
+                                <th>كلمة المرور (الباسورد للإدارة مع زر الرؤية)</th>
+                                <th>اسم الكراكتر (Character Name)</th>
+                                <th>نوع التقديم والقصة</th>
+                                <th>الرتبة</th>
+                                <th>حالة تسجيل الدخول (قبول/رفض الحساب)</th>
+                                <th>حالة التقديم (قبول/رفض الاستمارة)</th>
+                                <th>إجراءات الحذف</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-user-approvals-table"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Modal: نافذة قائمة التقديمات -->
+    <div class="modal" id="applications-list-modal">
+        <div class="modal-content" style="max-width: 800px;">
+            <span class="close-btn" onclick="closeModal('applications-list-modal')">&times;</span>
+            <h2 style="color:var(--primary-red); text-align: center; margin-bottom: 10px;"><i class="fa-solid fa-file-lines"></i> التقديمات المتاحة</h2>
+            <p style="color: var(--text-sub); text-align: center; margin-bottom: 20px;">اختر نوع التقديم المناسب لك:</p>
+            
+            <div class="applications-grid">
+                <div class="app-card">
+                    <i class="fa-solid fa-city" style="font-size: 2.5rem; color: var(--primary-red); margin-bottom: 10px;"></i>
+                    <h4>التقديم في المدينة</h4>
+                    <button onclick="closeModal('applications-list-modal'); openAppModal('التقديم في المدينة')" class="btn btn-primary btn-sm" style="margin-top: 10px;">تقديم الآن</button>
+                </div>
+                <div class="app-card">
+                    <i class="fa-solid fa-shield-halved" style="font-size: 2.5rem; color: var(--primary-red); margin-bottom: 10px;"></i>
+                    <h4>التقديم في الشرطة</h4>
+                    <button onclick="closeModal('applications-list-modal'); openAppModal('التقديم في الشرطة')" class="btn btn-primary btn-sm" style="margin-top: 10px;">تقديم الآن</button>
+                </div>
+                <div class="app-card">
+                    <i class="fa-solid fa-bus" style="font-size: 2.5rem; color: var(--primary-red); margin-bottom: 10px;"></i>
+                    <h4>سواق ميكروباص</h4>
+                    <button onclick="closeModal('applications-list-modal'); openAppModal('سواق ميكروباص')" class="btn btn-primary btn-sm" style="margin-top: 10px;">تقديم الآن</button>
+                </div>
+                <div class="app-card">
+                    <i class="fa-solid fa-car-side" style="font-size: 2.5rem; color: var(--primary-red); margin-bottom: 10px;"></i>
+                    <h4>سواق أوبر عربية</h4>
+                    <button onclick="closeModal('applications-list-modal'); openAppModal('سواق أوبر عربية')" class="btn btn-primary btn-sm" style="margin-top: 10px;">تقديم الآن</button>
+                </div>
+                <div class="app-card">
+                    <i class="fa-solid fa-store" style="font-size: 2.5rem; color: var(--primary-red); margin-bottom: 10px;"></i>
+                    <h4>متجر</h4>
+                    <button onclick="closeModal('applications-list-modal'); openAppModal('متجر')" class="btn btn-primary btn-sm" style="margin-top: 10px;">تقديم الآن</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: قوانين الرول بلاي -->
+    <div class="modal" id="rules-modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('rules-modal')">&times;</span>
+            <h2 style="color:var(--primary-red); text-align: center; margin-bottom: 15px;"><i class="fa-solid fa-book"></i> قوانين سيرفر سترينجر تاون</h2>
+            <div style="color: var(--text-sub); line-height: 1.8; font-size: 0.95rem; max-height: 60vh; overflow-y: auto; padding-left: 10px;">
+                <p><b>1. الـ RDM (القتل العشوائي):</b> ممنوع منعاً باتاً قتل أي شخص بدون سبب درامي أو سيناريو رول بلاي حقيقي.</p>
+                <hr style="border-color: rgba(255,255,255,0.1); margin: 10px 0;">
+                <p><b>2. الـ VDM (الصدم بالعجلة أو السيارة):</b> ممنوع استخدام السيارة كسلاح لدهس اللاعبين المتعمد.</p>
+                <hr style="border-color: rgba(255,255,255,0.1); margin: 10px 0;">
+                <p><b>3. التحدث باسترشاد (FailRP):</b> يجب الالتزام بشخصيتك داخل المدينة وعدم الخروج عن إطار الواقعية.</p>
+                <hr style="border-color: rgba(255,255,255,0.1); margin: 10px 0;">
+                <p><b>4. الاحترام المتبادل:</b> يمنع التلفظ بألفاظ نابية خارج إطار الرول بلاي أو التقليل من احترام الأعضاء والإدارة.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: تفاصيل العضو والكراكتر للإدارة -->
+    <div class="modal" id="admin-user-details-modal">
+        <div class="modal-content" style="max-width: 700px;">
+            <span class="close-btn" onclick="closeModal('admin-user-details-modal')">&times;</span>
+            <h2 style="color:var(--primary-red); text-align: center; margin-bottom: 15px;"><i class="fa-solid fa-user-pen"></i> مراجعة طلب الكراكتر والقصة والبيانات</h2>
+            <form onsubmit="handleAdminUpdateUser(event)">
+                <input type="hidden" id="admin-edit-target-id">
+                
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                    <div class="form-group">
+                        <label>يوزر الديسكورد</label>
+                        <input type="text" id="admin-edit-discord" required>
+                    </div>
+                    <div class="form-group">
+                        <label>اسم الكراكتر (Character Name)</label>
+                        <input type="text" id="admin-edit-charname" required style="color: var(--primary-red); font-weight: bold;">
+                    </div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                    <div class="form-group">
+                        <label>البريد الإلكتروني</label>
+                        <input type="email" id="admin-edit-email" required>
+                    </div>
+                    <div class="form-group">
+                        <label>كلمة المرور (مع زر الرؤية)</label>
+                        <div class="password-wrapper">
+                            <input type="password" id="admin-edit-pass" placeholder="فارغة لعدم التغيير">
+                            <button type="button" class="password-toggle-btn" onclick="togglePasswordVisibility('admin-edit-pass', this)"><i class="fa-solid fa-eye"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>نوع التقديم الحالي</label>
+                    <input type="text" id="admin-edit-apptype" readonly style="background: rgba(255,255,255,0.05); color: var(--primary-red);">
+                </div>
+
+                <div style="border-bottom: 1px dashed var(--glass-border); padding-bottom: 12px; margin: 15px 0;">
+                    <label style="color: var(--primary-red); font-weight: bold; margin-bottom: 8px; display: block;"><i class="fa-solid fa-camera"></i> صور الكراكتر في الخمس اتجاهات:</label>
+                    <div id="admin-edit-images-preview-box" class="admin-images-container"></div>
+                </div>
+
+                <div class="form-group">
+                    <label>قصة المدينة</label>
+                    <textarea id="admin-edit-story" rows="3" readonly style="background: rgba(255,255,255,0.03); color: #ddd;"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>لماذا دخل السيرفر؟</label>
+                    <textarea id="admin-edit-why" rows="2" readonly style="background: rgba(255,255,255,0.03); color: #ddd;"></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-success" style="width: 100%; justify-content: center; margin-top: 15px;"><i class="fa-solid fa-floppy-disk"></i> حفظ التعديلات</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal: تعديل بيانات البروفايل (للمستخدم) -->
+    <div class="modal" id="edit-profile-modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('edit-profile-modal')">&times;</span>
+            <h2 style="color:var(--primary-red); text-align: center; margin-bottom: 15px;">تعديل بيانات الحساب والكراكتر</h2>
+            <form onsubmit="handleUpdateProfile(event)">
+                <div class="form-group" style="text-align: center;">
+                    <label>الصورة الشخصية الحالية</label>
+                    <img id="edit-modal-avatar-preview" src="1.png" style="width: 70px; height: 70px; border-radius: 50%; object-fit: cover; border: 1px solid var(--primary-red); margin-bottom: 8px;">
+                    <input type="file" id="edit-avatar-file" accept="image/*" style="font-size: 0.85rem;">
+                </div>
+                <div class="form-group">
+                    <label>يوزر الديسكورد</label>
+                    <input type="text" id="edit-discord" required placeholder="username#0000">
+                </div>
+                <div class="form-group">
+                    <label>اسم الكراكتر الحالي (Character Name)</label>
+                    <input type="text" id="edit-character-name" required placeholder="اسم شخصيتك في اللعبة">
+                </div>
+
+                <div style="border-top: 1px dashed var(--glass-border); padding-top: 12px; margin-top: 15px;">
+                    <label style="color: var(--primary-red); font-weight: bold; margin-bottom: 10px; display: block;"><i class="fa-solid fa-lock"></i> تغيير كلمة المرور (اختياري)</label>
+                    <div class="form-group">
+                        <label>كلمة المرور القديمة</label>
+                        <div class="password-wrapper">
+                            <input type="password" id="edit-old-pass" placeholder="••••••••">
+                            <button type="button" class="password-toggle-btn" onclick="togglePasswordVisibility('edit-old-pass', this)"><i class="fa-solid fa-eye"></i></button>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>كلمة المرور الجديدة</label>
+                        <div class="password-wrapper">
+                            <input type="password" id="edit-new-pass" placeholder="••••••••">
+                            <button type="button" class="password-toggle-btn" onclick="togglePasswordVisibility('edit-new-pass', this)"><i class="fa-solid fa-eye"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center; margin-top: 10px;">حفظ التعديلات</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal: استمارة التقديم والكراكتر -->
+    <div class="modal" id="application-modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('application-modal')">&times;</span>
+            <h2 id="app-modal-title" style="color:var(--primary-red); text-align: center; margin-bottom: 15px;">استمارة الكراكتر والتقديم</h2>
+            <form onsubmit="handleDynamicAppSubmit(event)">
+                <input type="hidden" id="app-type-field">
+                
+                <div class="form-group">
+                    <label>1. اسم الكراكتر في اللعبة (Character Name)</label>
+                    <input type="text" id="dyn-app-charname" required placeholder="اكتب اسم الكراكتر الخاص بك...">
+                </div>
+
+                <div class="form-group">
+                    <label>2. اكتب قصتك في المدينة</label>
+                    <textarea id="dyn-app-story" rows="3" required placeholder="اكتب قصتك الشخصية داخل المدينة..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>3. لماذا دخلت هذا السيرفر؟</label>
+                    <textarea id="dyn-app-whydidyou" rows="2" required placeholder="ما الذي جذبك للانضمام إلى سترينجر تاون؟"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>4. صور الكراكتر في الخمس اتجاهات</label>
+                    <div class="directions-box">
+                        <div class="directions-grid">
+                            <div class="direction-upload-item">
+                                <label>1. أمام</label>
+                                <input type="file" id="dir-front" accept="image/*" required>
+                            </div>
+                            <div class="direction-upload-item">
+                                <label>2. اليمين</label>
+                                <input type="file" id="dir-right" accept="image/*" required>
+                            </div>
+                            <div class="direction-upload-item">
+                                <label>3. الشمال</label>
+                                <input type="file" id="dir-left" accept="image/*" required>
+                            </div>
+                            <div class="direction-upload-item">
+                                <label>4. فوق</label>
+                                <input type="file" id="dir-up" accept="image/*" required>
+                            </div>
+                        </div>
+                        <div style="margin-top: 10px;" class="direction-upload-item">
+                            <label>5. تحت</label>
+                            <input type="file" id="dir-down" accept="image/*" required style="width: 100%;">
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center; margin-top: 10px;">إرسال الكراكتر والاستمارة للإدارة</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal: تسجيل الدخول -->
+    <div class="modal" id="login-modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('login-modal')">&times;</span>
+            <h2 style="color:var(--primary-red); text-align: center; margin-bottom: 20px;">تسجيل الدخول</h2>
+            <form onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label>البريد الإلكتروني</label>
+                    <input type="email" id="login-email" required placeholder="name@domain.com">
+                </div>
+                <div class="form-group">
+                    <label>كلمة المرور</label>
+                    <div class="password-wrapper">
+                        <input type="password" id="login-password" required placeholder="••••••••">
+                        <button type="button" class="password-toggle-btn" onclick="togglePasswordVisibility('login-password', this)"><i class="fa-solid fa-eye"></i></button>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">دخول</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal: إنشاء حساب جديد -->
+    <div class="modal" id="register-modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('register-modal')">&times;</span>
+            <h2 style="color:var(--primary-red); text-align: center; margin-bottom: 15px;">إنشاء حساب جديد</h2>
+            <form onsubmit="handleRegister(event)">
+                <div class="form-group">
+                    <label>يوزر الديسكورد (Discord Username)</label>
+                    <input type="text" id="reg-discord" required placeholder="username#0000">
+                </div>
+                <div class="form-group">
+                    <label>اسم الكراكتر الأساسي (Character Name)</label>
+                    <input type="text" id="reg-character" required placeholder="اسم شخصيتك في اللعبة">
+                </div>
+                <div class="form-group">
+                    <label>البريد الإلكتروني</label>
+                    <input type="email" id="reg-email" required placeholder="name@domain.com">
+                </div>
+                <div class="form-group">
+                    <label>كلمة المرور</label>
+                    <div class="password-wrapper">
+                        <input type="password" id="reg-pass" required placeholder="••••••••">
+                        <button type="button" class="password-toggle-btn" onclick="togglePasswordVisibility('reg-pass', this)"><i class="fa-solid fa-eye"></i></button>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>تأكيد كلمة المرور</label>
+                    <div class="password-wrapper">
+                        <input type="password" id="reg-pass-confirm" required placeholder="••••••••">
+                        <button type="button" class="password-toggle-btn" onclick="togglePasswordVisibility('reg-pass-confirm', this)"><i class="fa-solid fa-eye"></i></button>
+                    </div>
+                </div>
+
+                <div class="form-group" style="border-top: 1px dashed var(--glass-border); padding-top: 10px;">
+                    <label style="color: var(--primary-red); font-weight: bold;"><i class="fa-solid fa-key"></i> كود الإدارة</label>
+                    <input type="text" id="reg-ownercode" placeholder="ادخل كود الإدارة...">
+                    <span class="yellow-note">لو انت إدارة اكتب الكود لو انت مش إدارة دوس انشاء حساب بس</span>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center; margin-top: 10px;">إنشاء الحساب</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Firebase SDK Scripts -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { 
+            getFirestore, 
+            collection, 
+            doc, 
+            setDoc, 
+            getDoc,
+            updateDoc, 
+            deleteDoc, 
+            onSnapshot
+        } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyBcZKds4Lq0XD6-AWQx6mduzb50SC90aNU",
+            authDomain: "mr-family.firebaseapp.com",
+            projectId: "mr-family",
+            storageBucket: "mr-family.firebasestorage.app",
+            messagingSenderId: "144287871399",
+            appId: "1:144287871399:web:9fef726d43c630df2e8682",
+            measurementId: "G-YXG8SCM3Q4"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        window.db = db;
+        let users = [];
+        let currentUser = JSON.parse(localStorage.getItem('st_current_user')) || null;
+        let activeHourlyCodeCache = "";
+
+        // دالة زر إظهار/إخفاء الباسورد
+        window.togglePasswordVisibility = function(fieldId, btnElem) {
+            const inputField = document.getElementById(fieldId);
+            const icon = btnElem.querySelector('i');
+            if (inputField.type === "password") {
+                inputField.type = "text";
+                icon.classList.remove('fa-eye');
+                icon.classList.add('fa-eye-slash');
+            } else {
+                inputField.type = "password";
+                icon.classList.remove('fa-eye-slash');
+                icon.classList.add('fa-eye');
+            }
+        }
+
+        function getDefaultHourlyCode() {
+            let hour = new Date().getHours();
+            let hour12 = hour % 12;
+            if (hour12 === 0) hour12 = 12;
+            return "VIP" + hour12;
+        }
+
+        function getCurrentHourKey() {
+            const d = new Date();
+            return `${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}-${d.getHours()}`;
+        }
+
+        async function getEffectiveHourlyCode() {
+            const hourKey = getCurrentHourKey();
+            try {
+                const settingsRef = doc(db, "settings", "hourlyCode");
+                const snap = await getDoc(settingsRef);
+                if (snap.exists()) {
+                    const data = snap.data();
+                    if (data.hourKey === hourKey && data.customCode) {
+                        return data.customCode.trim().toUpperCase();
+                    }
+                }
+            } catch(e) {}
+            return getDefaultHourlyCode().toUpperCase();
+        }
+
+        window.saveCustomHourlyCode = async function() {
+            const customInput = document.getElementById('custom-admin-code-input').value.trim();
+            if (!customInput) {
+                alert('⚠️ يرجى إدخال كود صحيح!');
+                return;
+            }
+            const hourKey = getCurrentHourKey();
+            try {
+                await setDoc(doc(db, "settings", "hourlyCode"), {
+                    hourKey: hourKey,
+                    customCode: customInput
+                });
+                alert('✅ تم حفظ كود الساعة الحالي بنجاح!');
+                updateAdminHourlyDisplay();
+            } catch(e) {
+                alert('❌ حدث خطأ أثناء حفظ الكود');
+            }
+        }
+
+        async function updateAdminHourlyDisplay() {
+            const display = document.getElementById('current-hourly-code-display');
+            const code = await getEffectiveHourlyCode();
+            activeHourlyCodeCache = code;
+            if(display) display.innerText = code;
+        }
+
+        function setupDatabaseListeners() {
+            onSnapshot(collection(db, "users"), (snapshot) => {
+                users = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+                
+                if(currentUser) {
+                    const updatedSelf = users.find(u => u.id === currentUser.id);
+                    if(updatedSelf) {
+                        currentUser = updatedSelf;
+                        localStorage.setItem('st_current_user', JSON.stringify(currentUser));
+                    } else {
+                        logoutSilent();
+                        return;
+                    }
+                }
+                routeUser();
+            });
+
+            onSnapshot(doc(db, "settings", "hourlyCode"), (docSnap) => {
+                updateAdminHourlyDisplay();
+            });
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            setupDatabaseListeners();
+            updateAdminHourlyDisplay();
+            setInterval(updateAdminHourlyDisplay, 30000);
+        });
+
+        function routeUser() {
+            updateAuthUI();
+
+            if (!currentUser) {
+                showPage('home');
+                return;
+            }
+
+            if (currentUser.loginStatus === 'rejected') {
+                alert('❌ تم رفض حسابك من قبل الإدارة.');
+                logout();
+                return;
+            }
+
+            showPage('profile');
+            renderProfileDashboard();
+        }
+
+        window.showPage = function(pageId) {
+            document.querySelectorAll('.page-section').forEach(p => p.classList.remove('active'));
+            const target = document.getElementById(`page-${pageId}`);
+            if(target) target.classList.add('active');
+            if(pageId === 'admin') renderAdminPanel();
+        }
+
+        window.navigateHome = function() {
+            if (!currentUser) {
+                showPage('home');
+            } else {
+                showPage('profile');
+            }
+        }
+
+        function renderProfileDashboard() {
+            if (!currentUser) return;
+
+            document.getElementById('profile-display-discord').innerText = `${currentUser.discord || 'يوزر الديسكورد'} | الكراكتر: ${currentUser.characterName || 'غير مسجل'}`;
+            document.getElementById('profile-display-email').innerText = `الإيميل: ${currentUser.email || 'غير مسجل'}`;
+            document.getElementById('profile-display-avatar').src = currentUser.avatar || '1.png';
+
+            document.getElementById('stat-total-users').innerText = users.length;
+            const adminCount = users.filter(u => u.role === 'Admin' || u.role === 'Owner').length;
+            document.getElementById('stat-total-admins').innerText = adminCount;
+            
+            const appStatElem = document.getElementById('stat-user-app');
+            if (currentUser.lastApplicationType && currentUser.lastApplicationType !== 'لم يقدم المستخدم بعد') {
+                if (currentUser.appStatus === 'accepted') {
+                    appStatElem.innerText = `${currentUser.lastApplicationType} (مقبول في التقديم ✅)`;
+                    appStatElem.style.color = '#28a745';
+                } else if (currentUser.appStatus === 'rejected') {
+                    appStatElem.innerText = `${currentUser.lastApplicationType} (مرفوض في التقديم ❌)`;
+                    appStatElem.style.color = '#dc3545';
+                } else {
+                    appStatElem.innerText = `${currentUser.lastApplicationType} (التقديم قيد المراجعة ⏳)`;
+                    appStatElem.style.color = '#ffc107';
+                }
+            } else {
+                appStatElem.innerText = 'لم يقدم المستخدم بعد';
+                appStatElem.style.color = '#ffc107';
+            }
+
+            const adminNavContainer = document.getElementById('admin-top-nav-btn');
+            if (currentUser.role === 'Admin' || currentUser.role === 'Owner') {
+                adminNavContainer.innerHTML = `
+                    <button onclick="showPage('admin')" class="btn btn-warning"><i class="fa-solid fa-user-shield"></i> لوحة الإدارة</button>
+                    <a href="https://discord.gg/DRmGYT5FG" target="_blank" class="btn btn-discord"><i class="fa-brands fa-discord"></i> ديسكورد الإدارة</a>
+                    <button onclick="confirmLogout()" class="btn btn-danger"><i class="fa-solid fa-power-off"></i> تسجيل الخروج</button>
+                `;
+            } else {
+                adminNavContainer.innerHTML = `
+                    <a href="https://discord.gg/DRmGYT5FG" target="_blank" class="btn btn-discord"><i class="fa-brands fa-discord"></i> ديسكورد الإدارة</a>
+                    <button onclick="confirmLogout()" class="btn btn-danger"><i class="fa-solid fa-power-off"></i> تسجيل الخروج</button>
+                `;
+            }
+
+            document.getElementById('edit-discord').value = currentUser.discord || '';
+            document.getElementById('edit-character-name').value = currentUser.characterName || '';
+            document.getElementById('edit-modal-avatar-preview').src = currentUser.avatar || '1.png';
+        }
+
+        async function compressImageUnder300KB(fileInput) {
+            if (!fileInput.files || !fileInput.files[0]) return null;
+            const file = fileInput.files[0];
+            return new Promise((resolve) => {
+                const reader = new FileReader();
+                reader.readAsDataURL(file);
+                reader.onload = (event) => {
+                    const img = new Image();
+                    img.src = event.target.result;
+                    img.onload = () => {
+                        const canvas = document.createElement('canvas');
+                        let width = img.width;
+                        let height = img.height;
+                        
+                        const maxDimension = 700;
+                        if (width > height && width > maxDimension) {
+                            height *= maxDimension / width;
+                            width = maxDimension;
+                        } else if (height > maxDimension) {
+                            width *= maxDimension / height;
+                            height = maxDimension;
+                        }
+
+                        canvas.width = width;
+                        canvas.height = height;
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, width, height);
+
+                        let dataUrl = canvas.toDataURL('image/jpeg', 0.5);
+                        resolve(dataUrl);
+                    };
+                };
+            });
+        }
+
+        window.handleUpdateProfile = async function(e) {
+            e.preventDefault();
+            const newDiscord = document.getElementById('edit-discord').value.trim();
+            const newCharName = document.getElementById('edit-character-name').value.trim();
+            const oldPassInput = document.getElementById('edit-old-pass').value.trim();
+            const newPassInput = document.getElementById('edit-new-pass').value.trim();
+
+            let updatedFields = { 
+                discord: newDiscord,
+                characterName: newCharName 
+            };
+
+            const avatarFile = document.getElementById('edit-avatar-file');
+            if (avatarFile.files && avatarFile.files[0]) {
+                const compressedImg = await compressImageUnder300KB(avatarFile);
+                if (compressedImg) updatedFields.avatar = compressedImg;
+            }
+
+            if (newPassInput !== '') {
+                if (oldPassInput === currentUser.pass) {
+                    updatedFields.pass = newPassInput;
+                } else {
+                    alert('❌ كلمة المرور القديمة غير صحيحة!');
+                    return;
+                }
+            }
+
+            try {
+                const userRef = doc(db, "users", currentUser.id);
+                await updateDoc(userRef, updatedFields);
+                Object.assign(currentUser, updatedFields);
+                localStorage.setItem('st_current_user', JSON.stringify(currentUser));
+                
+                closeModal('edit-profile-modal');
+                renderProfileDashboard();
+                alert('✅ تم تحديث بيانات الحساب والكراكتر بنجاح!');
+            } catch(err) {
+                alert('حدث خطأ أثناء حفظ التعديلات');
+            }
+        }
+
+        window.openAppModal = function(typeName) {
+            document.getElementById('app-modal-title').innerText = `تقديم كراكتر لـ: ${typeName}`;
+            document.getElementById('app-type-field').value = typeName;
+            
+            document.getElementById('dyn-app-charname').value = currentUser.characterName || '';
+            document.getElementById('dyn-app-story').value = '';
+            document.getElementById('dyn-app-whydidyou').value = '';
+            document.getElementById('dir-front').value = '';
+            document.getElementById('dir-right').value = '';
+            document.getElementById('dir-left').value = '';
+            document.getElementById('dir-up').value = '';
+            document.getElementById('dir-down').value = '';
+
+            openModal('application-modal');
+        }
+
+        window.handleDynamicAppSubmit = async function(e) {
+            e.preventDefault();
+            const type = document.getElementById('app-type-field').value;
+            const charName = document.getElementById('dyn-app-charname').value.trim();
+            const story = document.getElementById('dyn-app-story').value.trim();
+            const whyDidYou = document.getElementById('dyn-app-whydidyou').value.trim();
+
+            const frontImg = await compressImageUnder300KB(document.getElementById('dir-front'));
+            const rightImg = await compressImageUnder300KB(document.getElementById('dir-right'));
+            const leftImg = await compressImageUnder300KB(document.getElementById('dir-left'));
+            const upImg = await compressImageUnder300KB(document.getElementById('dir-up'));
+            const downImg = await compressImageUnder300KB(document.getElementById('dir-down'));
+
+            try {
+                const userRef = doc(db, "users", currentUser.id);
+                const appData = {
+                    characterName: charName,
+                    lastApplicationType: type,
+                    appStory: story,
+                    appWhy: whyDidYou,
+                    directionsImages: {
+                        front: frontImg,
+                        right: rightImg,
+                        left: leftImg,
+                        up: upImg,
+                        down: downImg
+                    },
+                    appStatus: 'pending' 
+                };
+
+                await updateDoc(userRef, appData);
+                Object.assign(currentUser, appData);
+                localStorage.setItem('st_current_user', JSON.stringify(currentUser));
+
+                closeModal('application-modal');
+                alert('✅ تم إرسال طلب الكراكتر والاستمارة للإدارة بنجاح!');
+                renderProfileDashboard();
+            } catch(err) {
+                alert('حدث خطأ أثناء إرسال الطلب');
+            }
+        }
+
+        window.handleRegister = async function(e) {
+            e.preventDefault();
+            const discord = document.getElementById('reg-discord').value.trim();
+            const characterName = document.getElementById('reg-character').value.trim();
+            const email = document.getElementById('reg-email').value.trim();
+            const pass = document.getElementById('reg-pass').value.trim();
+            const passConfirm = document.getElementById('reg-pass-confirm').value.trim();
+            const inputCode = document.getElementById('reg-ownercode').value.trim().toUpperCase();
+
+            if (pass !== passConfirm) {
+                alert('⚠️ كلمة المرور وتأكيدها غير متطابقين!');
+                return;
+            }
+
+            if(users.some(u => u.email.toLowerCase() === email.toLowerCase())) {
+                alert('⚠️ هذا البريد مسجل بالفعل!');
+                closeModal('register-modal');
+                openModal('login-modal');
+                return;
+            }
+
+            let role = 'User';
+            let loginStatus = 'pending'; // تبدأ الحسابات الجديدة قيد المراجعة افتراضياً عند الإنشاء
+            const currentEffectiveCode = (await getEffectiveHourlyCode()).toUpperCase();
+
+            if (inputCode !== '') {
+                if (inputCode === currentEffectiveCode || inputCode === 'ADMIN123' || inputCode === 'OWNER123' || inputCode === 'ADMIN') {
+                    role = 'Admin';
+                    loginStatus = 'accepted'; // لو كتب كود إدارة صحيح يعتبر مقبول مباشرة
+                }
+            }
+
+            try {
+                const userId = "user_" + Date.now();
+                const newUser = {
+                    id: userId,
+                    discord, characterName, email, pass, role,
+                    avatar: '1.png',
+                    loginStatus: loginStatus,
+                    appStatus: '',              
+                    lastApplicationType: '',    
+                    appStory: '',
+                    appWhy: '',
+                    directionsImages: null,
+                    createdAt: new Date().toLocaleDateString('ar-EG')
+                };
+
+                await setDoc(doc(db, "users", userId), newUser);
+                closeModal('register-modal');
+                
+                if (loginStatus === 'accepted') {
+                    currentUser = newUser;
+                    localStorage.setItem('st_current_user', JSON.stringify(currentUser));
+                    routeUser();
+                    alert('✅ تم إنشاء الحساب بنجاح ودخلت لوحة التحكم!');
+                } else {
+                    alert('⏳ تم إنشاء حسابك بنجاح! حسابك الآن قيد المراجعة من قبل الإدارة لحين الموافقة عليه لتسجيل الدخول.');
+                    showPage('home');
+                }
+            } catch(err) {
+                alert("حدث خطأ أثناء إنشاء الحساب!");
+            }
+        }
+
+        window.handleLogin = function(e) {
+            e.preventDefault();
+            const email = document.getElementById('login-email').value.trim();
+            const pass = document.getElementById('login-password').value.trim();
+
+            const user = users.find(u => u.email.toLowerCase() === email.toLowerCase() && u.pass === pass);
+            if(!user) {
+                alert('❌ البريد الإلكتروني أو كلمة المرور غير صحيحة!');
+                return;
+            }
+
+            // التحقق من حالة الحساب عند تسجيل الدخول كما طلبت تماماً
+            if(user.loginStatus === 'pending') {
+                alert('⏳ حسابك قيد المراجعة من قبل الإدارة.');
+                return;
+            }
+
+            if(user.loginStatus === 'rejected') {
+                alert('❌ تم رفض حسابك من قبل الإدارة، لا يمكنك تسجيل الدخول.');
+                return;
+            }
+
+            // إذا كان مقبولاً من قبل (loginStatus === 'accepted') يخشى فوراً وبدون أي عوائق
+            currentUser = user;
+            localStorage.setItem('st_current_user', JSON.stringify(currentUser));
+            closeModal('login-modal');
+            routeUser();
+        }
+
+        window.confirmLogout = function() {
+            if (confirm('هل أنت متأكد من تسجيل الخروج؟')) logout();
+        }
+
+        window.logout = function() {
+            currentUser = null;
+            localStorage.removeItem('st_current_user');
+            updateAuthUI();
+            showPage('home');
+        }
+
+        function logoutSilent() {
+            currentUser = null;
+            localStorage.removeItem('st_current_user');
+            updateAuthUI();
+        }
+
+        function updateAuthUI() {
+            const container = document.getElementById('auth-buttons-container');
+            if(currentUser) {
+                container.innerHTML = `
+                    <a href="https://discord.gg/DRmGYT5FG" target="_blank" class="btn btn-discord btn-sm"><i class="fa-brands fa-discord"></i> الديسكورد</a>
+                    <button class="btn btn-danger btn-sm" onclick="confirmLogout()"><i class="fa-solid fa-power-off"></i> الخروج</button>
+                `;
+            } else {
+                container.innerHTML = `
+                    <a href="https://discord.gg/DRmGYT5FG" target="_blank" class="btn btn-discord"><i class="fa-brands fa-discord"></i> ديسكورد الإدارة</a>
+                    <button class="btn btn-outline" onclick="openModal('login-modal')">تسجيل الدخول</button>
+                    <button class="btn btn-primary" onclick="openModal('register-modal')">إنشاء حساب جديد</button>
+                `;
+            }
+        }
+
+        function renderAdminPanel() {
+            if(!currentUser || (currentUser.role !== 'Owner' && currentUser.role !== 'Admin')) return;
+            updateAdminHourlyDisplay();
+
+            const tbody = document.getElementById('admin-user-approvals-table');
+            tbody.innerHTML = users.map(u => {
+                let hasSubmittedApp = u.lastApplicationType && u.lastApplicationType !== '' && u.directionsImages;
+
+                let appColumnContent = '';
+                if (!hasSubmittedApp) {
+                    appColumnContent = `<span style="color: var(--text-sub);">لم يقدم المستخدم بعد</span>`;
+                } else {
+                    appColumnContent = `
+                        <span style="color:var(--text-sub); display:block; margin-bottom:4px;">${u.lastApplicationType}</span>
+                        <button class="btn btn-info btn-sm" onclick="openAdminEditModal('${u.id}')"><i class="fa-solid fa-user-pen"></i> عرض الكراكتر والقصة</button>
+                    `;
+                }
+
+                let appStatusColumnContent = '';
+                if (!hasSubmittedApp) {
+                    appStatusColumnContent = `<span style="color: var(--text-sub); font-size: 0.85rem;">لا توجد استمارة</span>`;
+                } else {
+                    appStatusColumnContent = `
+                        <select style="border-color:var(--status-pending);" onchange="handleAppStatusChange(event, '${u.id}')">
+                            <option value="pending" ${u.appStatus === 'pending' ? 'selected' : ''}>⏳ تقديم قيد المراجعة</option>
+                            <option value="accepted" ${u.appStatus === 'accepted' ? 'selected' : ''}>✅ قبول التقديم</option>
+                            <option value="rejected" ${u.appStatus === 'rejected' ? 'selected' : ''}>❌ رفض التقديم</option>
+                        </select>
+                    `;
+                }
+
+                return `
+                    <tr>
+                        <td>
+                            <div style="display: flex; align-items: center; gap: 10px;">
+                                <img src="${u.avatar || '1.png'}" style="width: 35px; height: 35px; border-radius: 50%; object-fit: cover;">
+                                <div>
+                                    <b>${u.discord}</b><br>
+                                    <small style="color: var(--text-sub);">${u.email}</small>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <span style="color: #ffc107; font-weight: bold; background: rgba(0,0,0,0.4); padding: 4px 8px; border-radius: 6px; border: 1px dashed rgba(255,193,7,0.4);">${u.pass || 'غير متوفر'}</span>
+                        </td>
+                        <td>
+                            <span style="color: #ff1e27; font-weight: 900; font-size: 1.05rem;"><i class="fa-solid fa-user-astronaut"></i> ${u.characterName || 'بدون اسم'}</span>
+                        </td>
+                        <td>
+                            ${appColumnContent}
+                        </td>
+                        <td>
+                            <select onchange="changeUserRoleDirectly('${u.id}', this.value)">
+                                <option value="User" ${u.role === 'User' ? 'selected' : ''}>User</option>
+                                <option value="Admin" ${u.role === 'Admin' ? 'selected' : ''}>Admin</option>
+                            </select>
+                        </td>
+                        <td>
+                            <select style="border-color:var(--status-pending);" onchange="handleLoginStatusChange(event, '${u.id}')">
+                                <option value="pending" ${u.loginStatus === 'pending' ? 'selected' : ''}>⏳ قيد المراجعة (انتظار الموافقة)</option>
+                                <option value="accepted" ${u.loginStatus === 'accepted' ? 'selected' : ''}>✅ حساب مقبول (مسموح بالدخول)</option>
+                                <option value="rejected" ${u.loginStatus === 'rejected' ? 'selected' : ''}>❌ حساب مرفوض (محظور)</option>
+                            </select>
+                        </td>
+                        <td>
+                            ${appStatusColumnContent}
+                        </td>
+                        <td>
+                            <button class="btn btn-danger btn-sm" onclick="deleteUserAccount('${u.id}')"><i class="fa-solid fa-trash"></i> حذف</button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        window.openAdminEditModal = function(userId) {
+            const u = users.find(item => item.id === userId);
+            if (!u) return;
+
+            document.getElementById('admin-edit-target-id').value = u.id;
+            document.getElementById('admin-edit-discord').value = u.discord || '';
+            document.getElementById('admin-edit-charname').value = u.characterName || '';
+            document.getElementById('admin-edit-email').value = u.email || '';
+            document.getElementById('admin-edit-pass').value = ''; 
+            document.getElementById('admin-edit-apptype').value = u.lastApplicationType || 'لم يقدم المستخدم بعد';
+            document.getElementById('admin-edit-story').value = u.appStory || 'لم يكتب قصة بعد';
+            document.getElementById('admin-edit-why').value = u.appWhy || 'لم يكتب أسباب بعد';
+
+            const imgBox = document.getElementById('admin-edit-images-preview-box');
+            if (u.directionsImages) {
+                imgBox.innerHTML = `
+                    <div class="admin-img-box"><img src="${u.directionsImages.front}" onclick="window.open('${u.directionsImages.front}')"><span>1. أمام</span></div>
+                    <div class="admin-img-box"><img src="${u.directionsImages.right}" onclick="window.open('${u.directionsImages.right}')"><span>2. اليمين</span></div>
+                    <div class="admin-img-box"><img src="${u.directionsImages.left}" onclick="window.open('${u.directionsImages.left}')"><span>3. الشمال</span></div>
+                    <div class="admin-img-box"><img src="${u.directionsImages.up}" onclick="window.open('${u.directionsImages.up}')"><span>4. فوق</span></div>
+                    <div class="admin-img-box"><img src="${u.directionsImages.down}" onclick="window.open('${u.directionsImages.down}')"><span>5. تحت</span></div>
+                `;
+            } else {
+                imgBox.innerHTML = '<p style="color:var(--text-sub); grid-column: span 3; text-align:center;">لم يرفع المستخدم صور الكراكتر بعد.</p>';
+            }
+
+            openModal('admin-user-details-modal');
+        }
+
+        window.handleAdminUpdateUser = async function(e) {
+            e.preventDefault();
+            const targetId = document.getElementById('admin-edit-target-id').value;
+            const newDiscord = document.getElementById('admin-edit-discord').value.trim();
+            const newCharName = document.getElementById('admin-edit-charname').value.trim();
+            const newEmail = document.getElementById('admin-edit-email').value.trim();
+            const newPass = document.getElementById('admin-edit-pass').value.trim();
+
+            let updatedData = {
+                discord: newDiscord,
+                characterName: newCharName,
+                email: newEmail
+            };
+
+            if (newPass !== "") {
+                updatedData.pass = newPass;
+            }
+
+            try {
+                await updateDoc(doc(db, "users", targetId), updatedData);
+                closeModal('admin-user-details-modal');
+                alert('✅ تم حفظ وتحديث بيانات العضو والكراكتر بنجاح!');
+            } catch(err) {
+                alert('حدث خطأ أثناء الحفظ');
+            }
+        }
+
+        window.handleLoginStatusChange = async function(event, userId) {
+            const newStatus = event.target.value;
+            try {
+                await updateDoc(doc(db, "users", String(userId)), { loginStatus: newStatus });
+                alert(`🟢 تم تحديث حالة تسجيل الدخول للحساب بنجاح.`);
+            } catch(e) { alert('خطأ أثناء تحديث حالة الحساب'); }
+        }
+
+        window.handleAppStatusChange = async function(event, userId) {
+            const newStatus = event.target.value;
+            try {
+                await updateDoc(doc(db, "users", String(userId)), { appStatus: newStatus });
+                alert(`🟢 تم تحديث حالة التقديم بنجاح.`);
+            } catch(e) { alert('خطأ أثناء تحديث حالة التقديم'); }
+        }
+
+        window.changeUserRoleDirectly = async function(userId, newRole) {
+            try {
+                await updateDoc(doc(db, "users", String(userId)), { role: newRole });
+                alert(`🟢 تم تغيير الرتبة إلى: ${newRole}`);
+            } catch(e) { alert('خطأ'); }
+        }
+
+        window.deleteUserAccount = async function(userId) {
+            if(confirm('🗑️ هل أنت متأكد من حذف هذا الحساب نهائياً؟')) {
+                try {
+                    await deleteDoc(doc(db, "users", String(userId)));
+                    if(currentUser && currentUser.id === userId) logout();
+                } catch(e) { alert('خطأ'); }
+            }
+        }
+
+        window.openModal = function(id) { document.getElementById(id).style.display = 'flex'; }
+        window.closeModal = function(id) { document.getElementById(id).style.display = 'none'; }
+    </script>
+</body>
+</html>
